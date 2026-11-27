@@ -1,0 +1,45 @@
+{
+  "certificate": "cert07_impossibility_d5_exact_dual",
+  "d": 5,
+  "dual_variables_per_interval": 56,
+  "interval_count": 3,
+  "intervals": [
+    {
+      "dual_obj": "1656045885173/250000000000",
+      "interval": [
+        "1",
+        "3/2"
+      ],
+      "margin_above_d": "406045885173/250000000000",
+      "pd_blocks_verified": 15,
+      "stationarity_max_residual": "0"
+    },
+    {
+      "dual_obj": "2723048305849/500000000000",
+      "interval": [
+        "3/2",
+        "5/2"
+      ],
+      "margin_above_d": "223048305849/500000000000",
+      "pd_blocks_verified": 15,
+      "stationarity_max_residual": "0"
+    },
+    {
+      "dual_obj": "387100696313/50000000000",
+      "interval": [
+        "5/2",
+        "5"
+      ],
+      "margin_above_d": "137100696313/50000000000",
+      "pd_blocks_verified": 15,
+      "stationarity_max_residual": "0"
+    }
+  ],
+  "min_dual_obj": "2723048305849/500000000000",
+  "min_margin_above_d": "223048305849/500000000000",
+  "partition_covers": [
+    "1",
+    "5"
+  ],
+  "verified": true
+}

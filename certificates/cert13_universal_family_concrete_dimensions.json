@@ -1,0 +1,85 @@
+{
+  "asymptotic_limit_sqrt_d_abs_alpha": "25/64",
+  "certificate": "cert13_universal_family_concrete_dimensions",
+  "dimensions": [
+    {
+      "aL": "8/5",
+      "aM": "8/15",
+      "abs_d_alpha": "675/656",
+      "abs_sqrt_d_alpha": "225/656",
+      "all_5_blocks_strictly_pd": true,
+      "alpha": "-75/656",
+      "asym3_qpt_det": "1331010814/4428675",
+      "d": 9,
+      "s": 3,
+      "triv1_jpq": "169/300",
+      "w_d": "656/75"
+    },
+    {
+      "aL": "8/5",
+      "aM": "2/5",
+      "abs_d_alpha": "200/143",
+      "abs_sqrt_d_alpha": "50/143",
+      "all_5_blocks_strictly_pd": true,
+      "alpha": "-25/286",
+      "asym3_qpt_det": "44230919801467/12288000000",
+      "d": 16,
+      "s": 4,
+      "triv1_jpq": "169/400",
+      "w_d": "286/25"
+    },
+    {
+      "aL": "8/5",
+      "aM": "8/25",
+      "abs_d_alpha": "625/352",
+      "abs_sqrt_d_alpha": "125/352",
+      "all_5_blocks_strictly_pd": true,
+      "alpha": "-25/352",
+      "asym3_qpt_det": "4502745554918/244140625",
+      "d": 25,
+      "s": 5,
+      "triv1_jpq": "169/500",
+      "w_d": "352/25"
+    },
+    {
+      "aL": "8/5",
+      "aM": "4/15",
+      "abs_d_alpha": "675/313",
+      "abs_sqrt_d_alpha": "225/626",
+      "all_5_blocks_strictly_pd": true,
+      "alpha": "-75/1252",
+      "asym3_qpt_det": "186672629059267777/2834352000000",
+      "d": 36,
+      "s": 6,
+      "triv1_jpq": "169/600",
+      "w_d": "1252/75"
+    },
+    {
+      "aL": "8/5",
+      "aM": "4/25",
+      "abs_d_alpha": "625/169",
+      "abs_sqrt_d_alpha": "125/338",
+      "all_5_blocks_strictly_pd": true,
+      "alpha": "-25/676",
+      "asym3_qpt_det": "1580609129437985857/750000000000",
+      "d": 100,
+      "s": 10,
+      "triv1_jpq": "169/1000",
+      "w_d": "676/25"
+    },
+    {
+      "aL": "8/5",
+      "aM": "2/125",
+      "abs_d_alpha": "625000/16099",
+      "abs_sqrt_d_alpha": "6250/16099",
+      "all_5_blocks_strictly_pd": true,
+      "alpha": "-125/32198",
+      "asym3_qpt_det": "26268464334536995136128640658153643/1875000000000000000000",
+      "d": 10000,
+      "s": 100,
+      "triv1_jpq": "169/10000",
+      "w_d": "32198/125"
+    }
+  ],
+  "verified": true
+}

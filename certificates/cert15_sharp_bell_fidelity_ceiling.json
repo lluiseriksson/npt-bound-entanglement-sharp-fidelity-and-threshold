@@ -1,0 +1,35 @@
+{
+  "certificate": "cert15_sharp_bell_fidelity_ceiling",
+  "extremal_saturating_states": [
+    {
+      "F": "1/2",
+      "c": "0",
+      "name": "|00><00|",
+      "p": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "F": "1/2",
+      "c": "1/6",
+      "name": "PPT_boundary_bell_mixture",
+      "p": [
+        "1/3",
+        "1/6",
+        "1/6",
+        "1/3"
+      ]
+    }
+  ],
+  "faisal_bound_rational_bracket": [
+    "1207/2000",
+    "483/800"
+  ],
+  "improvement_lower_bound": "207/2000",
+  "rational_ppt_grid_checked": 286,
+  "sharp_ceiling": "1/2",
+  "verified": true
+}

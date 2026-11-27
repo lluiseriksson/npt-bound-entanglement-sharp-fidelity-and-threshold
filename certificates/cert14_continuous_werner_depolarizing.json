@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "alpha_0": "-3/23",
+      "d": 8,
+      "interior_points_verified": 5,
+      "midpoint_sample": {
+        "alpha_mid": "-47/368",
+        "depolarizing_weight_t": "8507/8691"
+      },
+      "ppt_boundary": "-1/8"
+    },
+    {
+      "alpha_0": "-1000/7559",
+      "d": 8,
+      "interior_points_verified": 5,
+      "midpoint_sample": {
+        "alpha_mid": "-15559/120944",
+        "depolarizing_weight_t": "1835962/1888875"
+      },
+      "ppt_boundary": "-1/8"
+    },
+    {
+      "alpha_0": "-75/656",
+      "d": 9,
+      "interior_points_verified": 5,
+      "midpoint_sample": {
+        "alpha_mid": "-1331/11808",
+        "depolarizing_weight_t": "2586133/2623525"
+      },
+      "ppt_boundary": "-1/9"
+    },
+    {
+      "alpha_0": "-25/286",
+      "d": 16,
+      "interior_points_verified": 5,
+      "midpoint_sample": {
+        "alpha_mid": "-343/4576",
+        "depolarizing_weight_t": "520331/607275"
+      },
+      "ppt_boundary": "-1/16"
+    },
+    {
+      "alpha_0": "-25/352",
+      "d": 25,
+      "interior_points_verified": 5,
+      "midpoint_sample": {
+        "alpha_mid": "-977/17600",
+        "depolarizing_weight_t": "8793/11257"
+      },
+      "ppt_boundary": "-1/25"
+    },
+    {
+      "alpha_0": "-25/676",
+      "d": 100,
+      "interior_points_verified": 5,
+      "midpoint_sample": {
+        "alpha_mid": "-397/16900",
+        "depolarizing_weight_t": "357697/563201"
+      },
+      "ppt_boundary": "-1/100"
+    }
+  ],
+  "certificate": "cert14_continuous_werner_depolarizing",
+  "verified": true
+}

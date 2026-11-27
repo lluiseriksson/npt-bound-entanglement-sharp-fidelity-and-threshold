@@ -1,0 +1,17 @@
+{
+  "adjoint_antihomomorphism_pairs_verified": 576,
+  "associativity_triples_verified": 13824,
+  "certificate": "cert01_walled_brauer_algebra",
+  "conjugate_pair_count": 7,
+  "dimension": 24,
+  "hermitian_orbits_total": 17,
+  "j_support_indices": {
+    "c": 16,
+    "x": 0,
+    "y": 14,
+    "z": 5
+  },
+  "pt_involution_verified": true,
+  "self_adjoint_count": 10,
+  "verified": true
+}

@@ -1,0 +1,142 @@
+{
+  "certificate": "cert02_artin_wedderburn_reps",
+  "checks": {
+    "d=3": {
+      "dim_sq_sum": 23,
+      "irrep_count": 4,
+      "irreps": {
+        "asym3": {
+          "gram_sylvester_minors": [
+            "3",
+            "8",
+            "16"
+          ],
+          "pairs_verified": 576,
+          "size": 3
+        },
+        "std2": {
+          "gram_sylvester_minors": [
+            "2",
+            "3"
+          ],
+          "pairs_verified": 576,
+          "size": 2
+        },
+        "sym3": {
+          "gram_sylvester_minors": [
+            "3",
+            "8",
+            "20"
+          ],
+          "pairs_verified": 576,
+          "size": 3
+        },
+        "triv1": {
+          "gram_sylvester_minors": [
+            "1"
+          ],
+          "pairs_verified": 576,
+          "size": 1
+        }
+      }
+    },
+    "d=8": {
+      "dim_sq_sum": 24,
+      "irrep_count": 5,
+      "irreps": {
+        "asym3": {
+          "gram_sylvester_minors": [
+            "8",
+            "63",
+            "486"
+          ],
+          "pairs_verified": 576,
+          "size": 3
+        },
+        "sign1": {
+          "gram_sylvester_minors": [
+            "1"
+          ],
+          "pairs_verified": 576,
+          "size": 1
+        },
+        "std2": {
+          "gram_sylvester_minors": [
+            "2",
+            "3"
+          ],
+          "pairs_verified": 576,
+          "size": 2
+        },
+        "sym3": {
+          "gram_sylvester_minors": [
+            "8",
+            "63",
+            "490"
+          ],
+          "pairs_verified": 576,
+          "size": 3
+        },
+        "triv1": {
+          "gram_sylvester_minors": [
+            "1"
+          ],
+          "pairs_verified": 576,
+          "size": 1
+        }
+      }
+    },
+    "d=9": {
+      "dim_sq_sum": 24,
+      "irrep_count": 5,
+      "irreps": {
+        "asym3": {
+          "gram_sylvester_minors": [
+            "9",
+            "80",
+            "700"
+          ],
+          "pairs_verified": 576,
+          "size": 3
+        },
+        "sign1": {
+          "gram_sylvester_minors": [
+            "1"
+          ],
+          "pairs_verified": 576,
+          "size": 1
+        },
+        "std2": {
+          "gram_sylvester_minors": [
+            "2",
+            "3"
+          ],
+          "pairs_verified": 576,
+          "size": 2
+        },
+        "sym3": {
+          "gram_sylvester_minors": [
+            "9",
+            "80",
+            "704"
+          ],
+          "pairs_verified": 576,
+          "size": 3
+        },
+        "triv1": {
+          "gram_sylvester_minors": [
+            "1"
+          ],
+          "pairs_verified": 576,
+          "size": 1
+        }
+      }
+    }
+  },
+  "dimensions_verified": [
+    3,
+    8,
+    9
+  ],
+  "verified": true
+}

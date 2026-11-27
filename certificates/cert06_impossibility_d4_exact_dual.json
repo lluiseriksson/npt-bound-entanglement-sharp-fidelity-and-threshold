@@ -1,0 +1,35 @@
+{
+  "certificate": "cert06_impossibility_d4_exact_dual",
+  "d": 4,
+  "dual_variables_per_interval": 56,
+  "interval_count": 2,
+  "intervals": [
+    {
+      "dual_obj": "2640808321/500000000",
+      "interval": [
+        "1",
+        "2"
+      ],
+      "margin_above_d": "640808321/500000000",
+      "pd_blocks_verified": 15,
+      "stationarity_max_residual": "0"
+    },
+    {
+      "dual_obj": "118736165347/20000000000",
+      "interval": [
+        "2",
+        "4"
+      ],
+      "margin_above_d": "38736165347/20000000000",
+      "pd_blocks_verified": 15,
+      "stationarity_max_residual": "0"
+    }
+  ],
+  "min_dual_obj": "2640808321/500000000",
+  "min_margin_above_d": "640808321/500000000",
+  "partition_covers": [
+    "1",
+    "4"
+  ],
+  "verified": true
+}

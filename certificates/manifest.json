@@ -1,0 +1,88 @@
+{
+  "author": "Lluis Eriksson",
+  "certificate_count": 16,
+  "certificates": [
+    {
+      "bytes": 386,
+      "file": "cert01_walled_brauer_algebra.json",
+      "sha256": "50ef0b61b75d6448408096d8239a48dab44906e6d0df865286657c7be46598c2"
+    },
+    {
+      "bytes": 2770,
+      "file": "cert02_artin_wedderburn_reps.json",
+      "sha256": "50857ce5ad7bacc6075734dc1f0235b3df13d3227a1b866cc291e8cd36230583"
+    },
+    {
+      "bytes": 4889,
+      "file": "cert03_faisal_d8_exact_verification.json",
+      "sha256": "9d5f69e0cf707ea3c895232333cd2255863a929c816dbcfda8c68fb3a15f903e"
+    },
+    {
+      "bytes": 3990,
+      "file": "cert04_sharpened_d8_certificate.json",
+      "sha256": "5d71187bf357cbb20f8572730054b24cec5742ee358245eab9a11971fc2ad3ed"
+    },
+    {
+      "bytes": 545,
+      "file": "cert05_impossibility_d3_exact_dual.json",
+      "sha256": "fb685d31fa0e906fde06957e1c7b093dc164a053a7a8dc052091a09d38f53b15"
+    },
+    {
+      "bytes": 766,
+      "file": "cert06_impossibility_d4_exact_dual.json",
+      "sha256": "121256cf7fa26afd3725de3c01cd4a6a2ce6f9d2a304aa54f9e3272a38af69dd"
+    },
+    {
+      "bytes": 1038,
+      "file": "cert07_impossibility_d5_exact_dual.json",
+      "sha256": "9bd66e2504956c7d4c44aba4a3ee41931de1eb688364bc7886745bd732e525b0"
+    },
+    {
+      "bytes": 1295,
+      "file": "cert08_impossibility_d6_exact_dual.json",
+      "sha256": "9e6640946e9086a4e96a69e9885b895faf1d96173ba79095d465ac74c7d46147"
+    },
+    {
+      "bytes": 3521,
+      "file": "cert09_impossibility_d7_exact_dual.json",
+      "sha256": "740281eecf01108d9ae4b7f1955b18ff01ed326dfb6275ad57e0cafb40f0b8de"
+    },
+    {
+      "bytes": 2164,
+      "file": "cert10_universal_family_algebraic_cd.json",
+      "sha256": "e4695d8cd4b64c235760f0f663234946cc13c093b95c0ea09cd05ec2df64127e"
+    },
+    {
+      "bytes": 10524,
+      "file": "cert11_universal_family_sylvester_jpq_jmq.json",
+      "sha256": "c4075a11b57c20f5d2f0a465d1a7a56475a21e02c2efd115635ae068a01fcaaa"
+    },
+    {
+      "bytes": 5529,
+      "file": "cert12_universal_family_sylvester_qpt.json",
+      "sha256": "80f0148be43bb437f266bd3fa18f39b484b974fbeea02e6fe30cc34dc1dd76a6"
+    },
+    {
+      "bytes": 2140,
+      "file": "cert13_universal_family_concrete_dimensions.json",
+      "sha256": "91ad5c60ad5cda63106a0ba73d8b1230b5ed4c6b55e4968698f42ebfd287e16a"
+    },
+    {
+      "bytes": 1550,
+      "file": "cert14_continuous_werner_depolarizing.json",
+      "sha256": "fff88a66c1e59ba1d8fc3bec1cc9d4f5006fd269f158535d0854233f68441a93"
+    },
+    {
+      "bytes": 609,
+      "file": "cert15_sharp_bell_fidelity_ceiling.json",
+      "sha256": "78d0f8e18be1e06acc726b96c555568877fe16b738443957f119de6c73f453af"
+    },
+    {
+      "bytes": 234,
+      "file": "cert16_boundary_and_opposite_sign_eliminations.json",
+      "sha256": "5ff0eb5f354f945ebd4376964b3f749a8722ba7ab6821177ca86bec93cf9c327"
+    }
+  ],
+  "paper": "Paper 114: Sharp Bell-Fidelity Ceiling, Dimensional Threshold d_min = 8, and Universal Theta(1/sqrt(d)) NPT Bound Entanglement Families",
+  "zero_float_policy": true
+}

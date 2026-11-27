@@ -1,0 +1,382 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SWAP}{\mathrm{SWAP}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\braket}[2]{\langle #1\vert #2\rangle}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\Balg}{\mathcal{B}_{3,1}}
+
+\title{\textbf{Sharp Bell-State Fidelity Ceiling, Exact Dimensional Threshold $d_{\min}=8$, and Universal $\Theta(1/\sqrt{d})$ Families of NPT Bound Entangled Werner States}}
+\author{Lluis Eriksson\\
+\small Independent Researcher\\
+\small \texttt{https://github.com/lluiseriksson/npt-bound-entanglement-sharp-fidelity-and-threshold}}
+\date{November 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Faisal (\texttt{arXiv:2611.34921v1}, 2026) recently settled the long-standing problem of the existence of negative-partial-transpose (NPT) bound entanglement by constructing a single Werner state $\rho(8,-3/23)=(23I-3\SWAP)/1448$ on $\mathbb{C}^8\otimes\mathbb{C}^8$ whose two-qubit outputs under arbitrary separable operations achieve Bell-state fidelity at most $(1+\sqrt{2})/4\approx 0.6036$, via a $4096\times 4096$ single-copy matrix certificate $Q$ decomposed into $42\times 42$ diagonal-unitary blocks. We resolve three fundamental questions left open by Faisal's breakthrough. First (\textbf{Theorem~1}), we prove that every two-qubit output of any separable operation on any number of copies of a coherence-bounded state is necessarily PPT and separable, sharpening Faisal's Bell-state fidelity ceiling from $(1+\sqrt{2})/4$ to the exact optimal separable ceiling $\mathbf{1/2}$ (saturated by $\ket{00}\bra{00}$), and we lift every single certified endpoint $\rho(d,\alpha_0)$ via an explicit local depolarizing channel to the entire continuous NPT interval $\alpha\in[\alpha_0,-1/d)$. Second (\textbf{Theorem~2}), by $\U(d)$ Haar twirling and a zero-square-root pure-integer Gram representation of the $24$-dimensional walled Brauer algebra $\Balg(d)\cong \mathbb{C}\oplus\mathbb{C}\oplus M_2(\mathbb{C})\oplus M_3(\mathbb{C})\oplus M_3(\mathbb{C})$, we collapse Faisal's $d^4\times d^4$ feasibility problem to pure-integer matrices of size at most $3\times 3$ (and $2\times 2$ on $J-Q$) and prove---via $23$ exact rational piecewise-McCormick SDP-dual certificates over $\mathbb{Q}$---that Faisal's covariant local-map certificate mechanism is \emph{strictly impossible across the entire continuum of parameters} for every dimension $d\in\{3,4,5,6,7\}$, establishing $d_{\min}=8$ as the exact sharp dimensional threshold (continuous critical threshold $d_{\mathrm{crit}}\approx 7.2384$). Third (\textbf{Theorem~3}), we provide the first zero-float rational verification of Faisal's $d=8$ matrix $Q$, construct a $6$-entry-sparse all-integer sharpened $d=8$ certificate $Q_8^*$ expanding the certified NPT excess $|8\alpha|-1$ by $+34.18\%$ to $\alpha_8^*=-1000/7559$, and exhibit a single explicit closed-form algebraic family $Q(d)$ whose $24$ nontrivial leading Sylvester minors have strictly positive shifted polynomial coefficients in $t=\sqrt{d}-3\ge 0$, certifying continuous intervals of NPT bound entangled Werner states of width $\Theta(1/\sqrt{d})$ (expanding past the PPT boundary $1/d$ by $\Theta(\sqrt{d})$) for \emph{every integer dimension $d\ge 9$ simultaneously}. All proofs are backed by $20$ constructive Lean~4.36.0 theorems (zero \texttt{sorry}, zero \texttt{Classical.choice}), $16$ AST-audited zero-float SHA-256 rational certificates, and $56$ adversarial unit tests including direct Hilbert-space cross-checks.
+\end{abstract}
+
+\noindent\textbf{AI Disclosure.} Google Antigravity assisted with symbolic Artin--Wedderburn algebra computations, rational McCormick dual rounding, Lean~4 formalization, and manuscript drafting. All mathematical proofs, exact rational certificates, Lean proofs, and final claims were audited and verified by the author, who takes full responsibility for this work.
+
+\section{Introduction}
+Whether every bipartite quantum state with a negative partial transpose (NPT) can be distilled into Bell states by local operations and classical communication (LOCC) was posed by Horodecki, Horodecki, and Horodecki~\cite{horodecki98} and conjectured in the negative for certain NPT Werner states~\cite{werner} by DiVincenzo et al.~\cite{divincenzo} and D\"ur et al.~\cite{dur}; it remained open as Problem~4 in the review of Horodecki, Rudnicki, and \.Zyczkowski~\cite{fiveopen}. In a landmark breakthrough, Faisal~\cite{faisal2026} resolved this problem in the affirmative by exhibiting an explicit NPT Werner state on $\mathbb{C}^8\otimes\mathbb{C}^8$,
+\begin{equation}\label{eq:faisal-rho}
+\rho_F = \rho\!\left(8,-\frac{3}{23}\right) = \frac{23I - 3\SWAP}{1448},
+\end{equation}
+together with two completely positive (CP) local maps $L(X)=5\Tr(X)I-3X^{\mathsf{T}}$ and $M(X)=18\Tr(X)I+37X$ satisfying $(L\otimes M)(\ket{u}\bra{u}) = 37\cdot 1448\,\rho_F$ (Lemma~2 and Eq.~(1) of~\cite{faisal2026}), and a single-copy Hermitian $4096\times 4096$ Choi matrix $Q=J_{\mathcal{S}}$ (Lemma~3 and Eqs.~(2a)--(2d) of~\cite{faisal2026}) obeying
+\begin{equation}\label{eq:faisal-cert}
+J+Q \succeq 0, \qquad J-Q \succeq 0, \qquad Q^{\Gamma_{\mathrm{in}}} \succeq 0, \qquad (J-Q)(\ket{u}\otimes I) = 0,
+\end{equation}
+where $J=J_{L\otimes M}$ is the Choi matrix of $\mathcal{C}=L\otimes M$ on $(\mathbb{C}^d)^{\otimes 4}$ (ordered as Alice's input, Bob's input, Alice's output, Bob's output), $\Gamma_{\mathrm{in}}$ denotes the partial transpose on the two input systems, and $\ket{u}=\sum_{i=1}^d \ket{i,i}$. From~\eqref{eq:faisal-cert}, Faisal's Lemma~4 proves a reverse-block positivity inequality $\Omega_{v,w}\succeq 0$ for every copy number $n\ge 1$ and every splitting $\ket{v}+\ket{w}=\ket{u}^{\otimes n}$; Lemma~5 deduces the universal coherence bound
+\begin{equation}\label{eq:coherence}
+K := \bigl\|\sqrt{D_{00}}\,\rho^{\otimes n}\sqrt{D_{11}}\bigr\|_1 \le (p_{00}p_{01}p_{10}p_{11})^{1/4}
+\end{equation}
+for all $D_{ij}=X_i\otimes Y_j\succeq 0$ with $p_{ij}=\Tr(D_{ij}\rho^{\otimes n})$; and Lemma~6 concludes that every two-qubit state $\tau$ produced from $\rho_F^{\otimes n}$ by any separable operation satisfies
+\begin{equation}\label{eq:faisal-fidelity}
+\bra{\Phi}\tau\ket{\Phi} \le \frac{1+\sqrt{2}}{4} \approx 0.60355,
+\end{equation}
+yielding $E_D(\rho_F)=0$ (Theorem~1 of~\cite{faisal2026}) and proving that distillable entanglement is neither additive nor convex (Corollary~2 of~\cite{faisal2026}).
+
+Faisal's remarkable construction immediately raises three sharp structural and quantitative questions:
+\begin{enumerate}
+\item \textbf{Is the fidelity ceiling $(1+\sqrt{2})/4$ sharp, and does the proof certify isolated points or continuous intervals?} Any separable two-qubit state has Bell-state fidelity at most $1/2$. Can a separable operation on $\rho_F^{\otimes n}$ ever exceed $1/2$ and enter the gap $(1/2,(1+\sqrt{2})/4]$?
+\item \textbf{Why dimension $d=8$?} Does Faisal's covariant CP-map framework $(L,M,Q)$ admit any NPT certificate in dimensions $d\in\{3,4,5,6,7\}$, or is $d=8$ an intrinsic algebraic threshold?
+\item \textbf{What happens at $d=8$ and for all higher dimensions $d\ge 9$?} Can Faisal's $d=8$ certificate be verified purely in zero-float exact rational arithmetic, sharpened to a strictly larger NPT excess, and lifted to an explicit closed-form family certifying NPT bound entanglement in \emph{every} dimension $d\ge 9$ with optimal asymptotic width?
+\end{enumerate}
+
+We answer all three questions completely and constructively.
+
+\begin{table}[t]
+\centering
+\caption{Summary of improvements over Faisal (\texttt{arXiv:2611.34921v1})~\cite{faisal2026}. All numerical claims are backed by exact rational certificates (\texttt{cert01}--\texttt{cert16}) and constructive Lean~4.36.0 proofs.}
+\label{tab:summary}
+\footnotesize
+\begin{tabular}{@{}p{4.1cm}p{4.3cm}p{6.2cm}@{}}
+\toprule
+Property & Faisal~\cite{faisal2026} & Present Work \\
+\midrule
+2-qubit separable fidelity ceiling & $(1+\sqrt{2})/4 \approx 0.6036$ & $\mathbf{1/2}$ (exact sharp ceiling; Thm.~\ref{thm:fidelity}) \\
+2-qubit outputs of separable ops & Fidelity $<0.61$ & Always PPT \& separable (Thm.~\ref{thm:fidelity}) \\
+Certified Werner parameter set & Single point $\alpha=-3/23$ ($d=8$) & Continuous intervals $[\alpha_0,-1/d)$, all $d\ge 8$ \\
+Smallest feasible dimension $d_{\min}$ & Open ($d=8$ exhibited) & $\mathbf{d_{\min}=8}$ proved ($23$ duals, $d=3..7$; Thm.~\ref{thm:threshold}) \\
+Max SDP / verification block size & $42\times 42$ (Table~I of~\cite{faisal2026}) & $\mathbf{3\times 3}$ ($2\times 2$ on $J-Q$; $14\times$ compression) \\
+Best certified $d=8$ endpoint & $\alpha_F=-3/23$ ($|8\alpha_F|-1=\frac{1}{23}$) & $\alpha_8^*=-\frac{1000}{7559}$ ($+34.18\%$ NPT excess; Thm.~\ref{thm:universal}) \\
+Higher dimensions $d\ge 9$ & Not addressed & Closed-form $Q(d)$ for all $d\ge 9$, $|\alpha|=\Theta(1/\sqrt{d})$ \\
+Formal verification & Integer pivots described; no code/certs in v1 & $20$ Lean~4 thms + $16$ zero-float certs + $56$ tests \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Main Theorems}
+
+For any integer $d\ge 2$ and real parameter $\alpha\in[-1,1]$, define the Werner state on $\mathbb{C}^d\otimes\mathbb{C}^d$ by
+\begin{equation}\label{eq:werner-def}
+\rho(d,\alpha) := \frac{I + \alpha\,\SWAP}{d(d+\alpha)},
+\end{equation}
+which is a valid density matrix for all $\alpha\in[-1,1]$ (eigenvalues $\frac{1\pm\alpha}{d(d+\alpha)}\ge 0$, trace $1$) and is NPT if and only if $\alpha < -1/d$, since $\SWAP^{\Gamma}=\ket{u}\bra{u}$ gives $\rho(d,\alpha)^{\Gamma}\ket{u}=\frac{1+d\alpha}{d(d+\alpha)}\ket{u}$.
+
+\begin{theorem}[Sharp Bell-Fidelity Ceiling $1/2$, Separability of Outputs, and Continuous Werner Intervals]\label{thm:fidelity}
+Let $\rho$ be any bipartite quantum state on $\mathbb{C}^d\otimes\mathbb{C}^d$ satisfying the universal coherence inequality~\eqref{eq:coherence} for every $n\ge 1$ and all $X_0,X_1,Y_0,Y_1\succeq 0$ (in particular, any state admitting CP local maps $L,M$ and a Hermitian certificate $Q$ obeying~\eqref{eq:faisal-cert}). Then:
+\begin{enumerate}
+\item[(a)] \emph{PPT and separability of every two-qubit output.} For every $n\ge 1$ and every separable operation $\Lambda(\cdot)=\sum_k (A_k\otimes B_k)(\cdot)(A_k\otimes B_k)^{\dagger}$ mapping $(\mathbb{C}^d\otimes\mathbb{C}^d)^{\otimes n}$ to $\mathbb{C}^2\otimes\mathbb{C}^2$ with $\Tr\Lambda(\rho^{\otimes n})>0$, every individual Kraus output $\tau_k=(A_k\otimes B_k)\rho^{\otimes n}(A_k\otimes B_k)^{\dagger}$ is PPT, and hence the normalized output $\tau = \Lambda(\rho^{\otimes n})/\Tr\Lambda(\rho^{\otimes n})$ is both PPT and separable.
+\item[(b)] \emph{Exact sharp Bell-state fidelity ceiling.} For every Bell state $\ket{\Phi}$ and every such output $\tau$,
+\begin{equation}\label{eq:sharp-half}
+\bra{\Phi}\tau\ket{\Phi} \le \frac{1}{2}.
+\end{equation}
+This bound is sharp: a product-Kraus separable operation outputting $\tau_0=\ket{00}\bra{00}$ achieves $\bra{\Phi}\tau_0\ket{\Phi}=1/2$ for $\ket{\Phi}=(\ket{00}+\ket{11})/\sqrt{2}$.
+\item[(c)] \emph{Continuous NPT Werner intervals.} Let $\rho(d,\alpha_0)$ be a Werner state with $\alpha_0<-1/d$. For every $\alpha\in[\alpha_0,-1/d)$, the local depolarizing channel
+\begin{equation}\label{eq:depol}
+\Lambda_t(\sigma) := t\,\sigma + (1-t)\frac{I}{d^2}, \qquad t := \frac{\alpha(d+\alpha_0)}{\alpha_0(d+\alpha)} \in (0,1],
+\end{equation}
+is an LOCC (hence separable) map satisfying $\Lambda_t(\rho(d,\alpha_0))=\rho(d,\alpha)$. Consequently: if $\rho(d,\alpha_0)$ is bound entangled, then every Werner state in the continuous NPT interval $\alpha\in[\alpha_0,-1/d)$ is NPT bound entangled; and if $\rho(d,\alpha_0)$ additionally satisfies~\eqref{eq:coherence} for all $n\ge 1$, then every $\rho(d,\alpha)$ ($\alpha\in[\alpha_0,-1/d)$) also satisfies parts~(a)--(b) and the sharp separable-operation ceiling~\eqref{eq:sharp-half}.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+Faisal's single-step bound $(1+\sqrt{2})/4$ in Lemma~6 of~\cite{faisal2026} is actually \emph{tight} for the coherence inequality~\eqref{eq:coherence} alone: taking $s=\cos^2(\pi/8)=(2+\sqrt{2})/4$, $r=1-s$, $p_{00}=p_{11}=s/2$, $p_{01}=p_{10}=r/2$, and $\bra{00}\tau\ket{11}=\frac{1}{2}\sqrt{sr}$ yields a valid density matrix attaining equality in~\eqref{eq:coherence} and Bell fidelity $(1+\sqrt{2})/4$, yet this matrix is strictly NPT ($\lambda_{\min}(\tau^\Gamma)<-0.05$; verified in \texttt{test\_51}). Closing the gap from $(1+\sqrt{2})/4$ to $1/2$ therefore genuinely requires bootstrapping~\eqref{eq:faisal-fidelity} across multiple copies via the two-qubit distillability theorem of Horodecki, Horodecki, and Horodecki~\cite{horodecki97}, just as Faisal noted for rank-$2$ projectors after Theorem~1 of~\cite{faisal2026}, extended here to arbitrary product Kraus operators $A_k\otimes B_k$ and summed over separable operations.
+\end{remark}
+
+We next analyze the complete covariant CP-map certificate class underlying Faisal's Lemma~2 and Lemma~3. Any $\U(d)$-covariant local CP pair $(L,M)$ producing a Werner state $\rho(d,\alpha)\propto(L\otimes M)(\ket{u}\bra{u})$ with $\alpha<0$ (note that pairing two covariant or two conjugate-covariant maps produces an isotropic state rather than a Werner state) has, up to positive scalar rescaling and exchanging $(L,M)$, one of two sign patterns:
+\begin{align}
+\text{(Type I)}\quad L(X) &= a_L\Tr(X)I - X^{\mathsf{T}}\ (a_L\ge 1), & M(X) &= a_M\Tr(X)I + X\ (a_M\ge 0),\label{eq:type1}\\
+\text{(Type II)}\quad L(X) &= a_L\Tr(X)I + X^{\mathsf{T}}\ (a_L\ge 1), & M(X) &= a_M\Tr(X)I - X\ (a_M\ge d).\label{eq:type2}
+\end{align}
+Computing $(L\otimes M)(\ket{u}\bra{u})$ yields $w_d I - \SWAP$ with
+\begin{equation}\label{eq:wd}
+w_d^{\mathrm{I}}(a_L,a_M) = d\,a_L a_M + a_L - a_M, \qquad w_d^{\mathrm{II}}(a_L,a_M) = d\,a_L a_M - a_L + a_M,
+\end{equation}
+so $\alpha = -1/w_d$, and $\rho(d,\alpha)$ is NPT if and only if $w_d < d$.
+
+\begin{theorem}[Artin--Wedderburn Collapse and Exact Sharp Dimensional Threshold $d_{\min}=8$]\label{thm:threshold}
+For every integer $d\ge 3$ and every covariant CP local pair $(L,M)$ of Type~I or Type~II:
+\begin{enumerate}
+\item[(a)] \emph{Haar-twirling Artin--Wedderburn reduction.} A Hermitian $d^4\times d^4$ matrix $Q$ satisfies Faisal's four conditions~\eqref{eq:faisal-cert} if and only if its $\U(d)$-Haar twirl $\overline{Q}=\int_{\U(d)}W(U)Q W(U)^{\dagger}\,dU$ (with $W(U)=\bar U\otimes U\otimes\bar U\otimes\bar U$) lies in the $24$-dimensional walled Brauer algebra $\Balg(d)=\mathrm{span}\{B_\pi:\pi\in S_4\}$ and satisfies~\eqref{eq:faisal-cert}. Over $\mathbb{Q}$, $\Balg(d)$ admits a pure-integer Gram-twisted Artin--Wedderburn decomposition into five irreducible blocks of dimensions $(1,1,2,3,3)$ for $d\ge 4$ ($1^2+1^2+2^2+3^2+3^2=24$) and four active blocks $(1,2,3,3)$ for $d=3$ ($23$-dimensional quotient), with strictly positive definite integer Gram matrices $G_2=\bigl(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\bigr)$, $G_+(d)=(d-1)I_3+J_3$, and $G_-(d)=(d+1)I_3-J_3$. Under this decomposition, Condition~(2d) $(J-Q)(\ket{u}\otimes I)=0$ is equivalent to the vanishing of column~$0$ on the two $3\times 3$ blocks (\texttt{sym3} and \texttt{asym3}), collapsing $J-Q$ to active blocks of size at most $2\times 2$.
+\item[(b)] \emph{Boundary and Type~II eliminations.} Every Type~II pair satisfies $w_d^{\mathrm{II}}\ge d^2+d-1 > d$ for all $d\ge 2$, and every Type~I pair with $a_L\ge d$ satisfies $w_d^{\mathrm{I}}\ge d$.
+\item[(c)] \emph{Exact continuum impossibility for $d\in\{3,4,5,6,7\}$.} For every $d\in\{3,4,5,6,7\}$, there exists \emph{no} pair $(a_L,a_M)\in[1,d]\times[0,\infty)$ and \emph{no} Hermitian matrix $Q$ on $(\mathbb{C}^d)^{\otimes 4}$ simultaneously satisfying~\eqref{eq:faisal-cert} and $w_d^{\mathrm{I}}(a_L,a_M)<d$. Specifically, partitioning $[1,d]$ into $1,2,3,4,13$ contiguous subintervals for $d=3,4,5,6,7$ respectively ($23$ intervals total) and linearizing $(x,y,z)=(a_L a_M,a_M,a_L)$ via the McCormick envelope $Ly\le x\le Uy$ on each subinterval $[L,U]$, we construct $23$ exact rational strictly-positive-definite SDP-dual certificates with exact zero stationarity residual proving
+\begin{equation}\label{eq:dual-bounds}
+w_3 \ge 4.21953,\quad w_4 \ge 5.28161,\quad w_5 \ge 5.44609,\quad w_6 \ge 6.27070,\quad w_7 \ge 7.00987 > 7.
+\end{equation}
+Hence $d_{\min}=8$ is the exact sharp dimensional threshold of Faisal's covariant certificate method (with continuous SDP threshold $d_{\mathrm{crit}}\approx 7.2384\in(7,8)$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sharpened $d=8$ Witness and Universal $\Theta(1/\sqrt{d})$ Family for $d\ge 9$]\label{thm:universal}
+The following explicit exact rational and symbolic algebraic constructions hold:
+\begin{enumerate}
+\item[(a)] \emph{Zero-float verification of Faisal's $d=8$ certificate.} Faisal's $24$-integer matrix $Q=\frac{1}{40}\sum_{\pi}m_\pi B_\pi$ of~\cite[Appendix~A]{faisal2026} satisfies~\eqref{eq:faisal-cert} with exact zero Condition~(2d) residual and strictly positive rational Sylvester minors on all five Artin--Wedderburn blocks (\texttt{cert03}).
+\item[(b)] \emph{Sharpened $6$-entry-sparse integer certificate at $d=8$.} Taking $L_8^*(X)=8\Tr(X)I-5X^{\mathsf{T}}$ ($a_L=8/5$) and $M_8^*(X)=101\Tr(X)I+200X$ ($a_M=101/200$), the explicit $24$-integer matrix $Q_8^*=\frac{1}{64}\sum_{\pi\in S_4}m_\pi^* B_\pi$ with $m_0^*=\dots=m_5^*=0$ and remaining $18$ integers
+\begin{equation}\label{eq:q8-star}
+\begin{aligned}
+(m_6^*,\dots,m_{11}^*) &= \bigl(5669,\ 731,\ {-4288},\ 1816,\ {-7664},\ 10648\bigr),\\
+(m_{12}^*,\dots,m_{17}^*) &= \bigl({-4288},\ {-7664},\ 13504,\ {-11584},\ 8896,\ {-11520}\bigr),\\
+(m_{18}^*,\dots,m_{23}^*) &= \bigl(1816,\ 10648,\ {-11584},\ 28736,\ {-11520},\ {-2944}\bigr)
+\end{aligned}
+\end{equation}
+satisfies~\eqref{eq:faisal-cert} with exact zero Condition~(2d) residual, exact zero blocks on the $S_3$-quotient of $(Q_8^*)^{\Gamma_{\mathrm{in}}}$, and strictly positive rational Sylvester minors on all $12$ remaining active blocks ($24$ nontrivial leading Sylvester minors; \texttt{cert04}). It certifies the continuous NPT bound-entangled Werner interval
+\begin{equation}\label{eq:d8-interval}
+\alpha \in \left[-\frac{1000}{7559},\ -\frac{1}{8}\right), \qquad \rho_8^* = \frac{7559I - 1000\SWAP}{475776},
+\end{equation}
+increasing the certified NPT excess $|8\alpha|-1$ from Faisal's $1/23\approx 0.04348$ to $441/7559\approx 0.05834$, an exact ratio of $10143/7559 > 1.3418$ ($+34.18\%$ expansion).
+\item[(c)] \emph{Universal closed-form algebraic family for all $d\ge 9$.} For every integer $d\ge 9$, set $s:=\sqrt{d}=t+3\ge 3$, $a_L:=8/5$, $a_M:=8/(5s)$, and define $Q(d):=\sum_{\pi\in S_4} m_\pi(s)\,B_\pi\in\Balg(d)$ by $m_0=\dots=m_5=0$, the six free coordinates
+\begin{equation}\label{eq:univ-free}
+\begin{aligned}
+m_{14} &= \frac{57}{100s}, & m_{15}=m_{20} &= -\frac{57}{100s}, & m_{21} &= \frac{13}{10s},\\
+m_{16} &= \frac{13}{10s^2}, & m_{17}=m_{22} &= -\frac{21}{20s^2}, & m_{23} &= -\frac{4}{3s^3},
+\end{aligned}
+\end{equation}
+and the six dependent Hermitian coordinates solved uniquely by Condition~(2d):
+\begin{equation}\label{eq:univ-dep}
+\begin{aligned}
+m_6 &= \frac{64}{25s^3}-\frac{8}{5s^4}+\frac{347}{100s^5}-\frac{21}{10s^6}, & m_7 &= \frac{1}{s^4}-\frac{57}{50s^5}+\frac{13}{10s^6}-\frac{4}{3s^7},\\
+m_8=m_{12} &= -\frac{217}{100s^3}+\frac{21}{20s^4}, & m_9=m_{18} &= \frac{57}{100s^3}+\frac{4}{3s^5},\\
+m_{10}=m_{13} &= -\frac{1}{s^2}+\frac{57}{100s^3}-\frac{13}{10s^4}, & m_{11}=m_{19} &= \frac{8}{5s^2}-\frac{13}{10s^3}+\frac{21}{20s^4}.
+\end{aligned}
+\end{equation}
+Then for \emph{every} real $s\ge 3$ (hence every integer $d\ge 9$): (i) $Q(d)$ is Hermitian and satisfies $(J-Q(d))(\ket{u}\otimes I)=0$ identically; (ii) $Q(d)^{\Gamma_{\mathrm{in}}}$ vanishes identically on the $S_3$-quotient irreps and every one of the $24$ nontrivial leading Sylvester minors of $s^7(J+Q)$, $s^7(J-Q)_{\mathrm{active}}$, and $s^7 Q^{\Gamma_{\mathrm{in}}}$ expands in $t=s-3\ge 0$ with \emph{every single rational coefficient strictly positive} (\texttt{cert10}--\texttt{cert12}); and (iii) the exact NPT margin satisfies
+\begin{equation}\label{eq:univ-margin}
+25s\bigl(d - w_d\bigr) = 25s^3 - (64s^2 + 40s - 40) = 25t^3 + 161t^2 + 251t + 19 \ge 19 > 0.
+\end{equation}
+Consequently, for \emph{every} integer $d\ge 9$, every Werner state in the continuous NPT interval
+\begin{equation}\label{eq:univ-interval}
+\alpha \in \left[-\frac{1}{\frac{64}{25}\sqrt{d}+\frac{8}{5}-\frac{8}{5\sqrt{d}}},\ -\frac{1}{d}\right)
+\end{equation}
+is NPT bound entangled, with $|\alpha(d)| > 1/(3\sqrt{d})$, asymptotic scaling $|\alpha(d)|\sqrt{d}\to 25/64 = 0.390625$, and NPT expansion ratio $d|\alpha(d)| = \Theta(\sqrt{d})$ beyond the PPT boundary $1/d$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_threshold_and_universal_family.png}
+\caption{\textbf{Dimension phase diagram and universal $\Theta(1/\sqrt{d})$ NPT bound-entangled band.} (a)~For $d\in\{3,4,5,6,7\}$, $23$ exact rational McCormick SDP-dual certificates rule out any covariant certificate across the continuum of parameters ($d_{\mathrm{crit}}\approx 7.238$, exact sharp integer threshold $d_{\min}=8$). At $d=8$, our sharpened certificate $Q_8^*$ expands the NPT excess $|8\alpha|-1$ by $+34.18\%$ over Faisal's state~\cite{faisal2026}. For all $d\ge 9$, our closed-form family $Q(d)$ certifies the shaded continuous band~\eqref{eq:univ-interval}. (b)~Log-log scaling of the NPT expansion ratio $d|\alpha(d)|$, approaching $(25/64)\sqrt{d}$ with zero-float checkpoints verified through $d=10^4$ (\texttt{cert13}).}
+\label{fig:phase}
+\end{figure}
+
+\section{Proof of Theorem~\ref{thm:fidelity}: Sharp Fidelity Ceiling \texorpdfstring{$1/2$}{1/2} and Continuous Intervals}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fidelity}]
+\emph{Part (a).} Let $\Lambda(\cdot)=\sum_{k=1}^r (A_k\otimes B_k)(\cdot)(A_k\otimes B_k)^{\dagger}$ be any separable operation mapping $(\mathbb{C}^d\otimes\mathbb{C}^d)^{\otimes n}$ to $\mathbb{C}^2\otimes\mathbb{C}^2$ with $\Tr\Lambda(\rho^{\otimes n})>0$. Fix any Kraus index $k$ with $\Tr(\tau_k)>0$, where $\tau_k=(A_k\otimes B_k)\rho^{\otimes n}(A_k\otimes B_k)^{\dagger}$, and set $\hat{\tau}_k:=\tau_k/\Tr(\tau_k)$. Suppose for contradiction that $\hat{\tau}_k$ is NPT. By the Peres--Horodecki criterion~\cite{peres,horodecki96}, every NPT two-qubit state is entangled, and by the two-qubit distillability theorem of Horodecki, Horodecki, and Horodecki~\cite{horodecki97}, every entangled two-qubit state is distillable by two-way LOCC to arbitrarily high Bell-state fidelity. In particular, there exists an integer $m\ge 1$ and an LOCC (hence separable~\cite{locc}) trace-nonincreasing protocol $\mathcal{D}$ mapping $(\mathbb{C}^2\otimes\mathbb{C}^2)^{\otimes m}$ to $\mathbb{C}^2\otimes\mathbb{C}^2$ with $\Tr\mathcal{D}(\hat{\tau}_k^{\otimes m})>0$ and Bell fidelity
+\[
+\frac{\bra{\Phi}\mathcal{D}(\hat{\tau}_k^{\otimes m})\ket{\Phi}}{\Tr\mathcal{D}(\hat{\tau}_k^{\otimes m})} > \frac{1+\sqrt{2}}{4}.
+\]
+Define the composed map $\widetilde{\Lambda}(\omega):=\mathcal{D}\bigl((A_k\otimes B_k)^{\otimes m}\omega (A_k^{\dagger}\otimes B_k^{\dagger})^{\otimes m}\bigr)$ on $(\mathbb{C}^d\otimes\mathbb{C}^d)^{\otimes nm}$. Because every Kraus operator of $\mathcal{D}$ has product form $C_\ell\otimes D_\ell$ and $(C_\ell\otimes D_\ell)(A_k^{\otimes m}\otimes B_k^{\otimes m})=(C_\ell A_k^{\otimes m})\otimes(D_\ell B_k^{\otimes m})$, the composition $\widetilde{\Lambda}$ is a valid separable operation on $\rho^{\otimes nm}$ outputting a two-qubit state of Bell fidelity strictly greater than $(1+\sqrt{2})/4$. This contradicts Faisal's Lemma~6~\cite{faisal2026}, which holds for every state obeying~\eqref{eq:coherence} for all copy numbers. Hence every nonzero $\tau_k$ is PPT (and $\tau_k=0$ is trivially PPT). Because the PPT cone is closed under addition and positive scaling, $\tau = \sum_k \tau_k / \Tr\Lambda(\rho^{\otimes n})$ is PPT, and since $\tau$ acts on $\mathbb{C}^2\otimes\mathbb{C}^2$, the Horodecki theorem~\cite{horodecki96} implies that $\tau$ is separable.
+
+\emph{Part (b).} Without loss of generality, apply a local unitary mapping $\ket{\Phi}$ to $\ket{\Phi^+}=(\ket{00}+\ket{11})/\sqrt{2}$ (preserving separability and PPT). Write $p_{ij}=\bra{ij}\tau\ket{ij}\ge 0$ ($\sum_{i,j}p_{ij}=1$) and $c=\operatorname{Re}\bra{00}\tau\ket{11}$. In the computational basis $\{\ket{00},\ket{01},\ket{10},\ket{11}\}$, the partial transpose $\tau^{\Gamma}$ swaps the off-diagonal entries $\bra{00}\tau\ket{11}$ and $\bra{01}\tau\ket{10}$, so the $2\times 2$ principal submatrix of $\tau^{\Gamma}$ on $\{\ket{01},\ket{10}\}$ is
+\[
+\begin{pmatrix} p_{01} & \bra{00}\tau\ket{11} \\ \bra{11}\tau\ket{00} & p_{10} \end{pmatrix} \succeq 0,
+\]
+yielding $c^2 \le |\bra{00}\tau\ket{11}|^2 \le p_{01}p_{10}$. By AM--GM (formalized constructively over $\mathbb{Z}$ in Lean Theorem~8, \texttt{sharp\_bell\_fidelity\_from\_ppt}),
+\[
+(p_{01}+p_{10})^2 - (2c)^2 = (p_{01}-p_{10})^2 + 4(p_{01}p_{10}-c^2) \ge 0 \implies 2c \le p_{01}+p_{10},
+\]
+and therefore
+\[
+\bra{\Phi^+}\tau\ket{\Phi^+} = \frac{p_{00}+p_{11}+2c}{2} \le \frac{p_{00}+p_{01}+p_{10}+p_{11}}{2} = \frac{1}{2}.
+\]
+Taking the single product Kraus operator $A\otimes B = \ket{0}\bra{\psi}\otimes\ket{0}\bra{\phi}$ with $\bra{\psi,\phi}\rho\ket{\psi,\phi}>0$ produces $\tau=\ket{00}\bra{00}$ with $\bra{\Phi^+}\tau\ket{\Phi^+}=1/2$, proving sharpness.
+
+\emph{Part (c).} If $\alpha=\alpha_0$, then $t=1$ and $\Lambda_1=\mathrm{id}$ trivially satisfies $\Lambda_1(\rho(d,\alpha_0))=\rho(d,\alpha_0)$. Now let $\alpha_0 < \alpha < -1/d$ (so $d+\alpha_0 > d-1 \ge 1 > 0$ and $d+\alpha > d+\alpha_0 > 0$). Define $t=\frac{\alpha(d+\alpha_0)}{\alpha_0(d+\alpha)}$. Since $0 > \alpha > \alpha_0$, we have $\alpha/\alpha_0\in(0,1)$ and $(d+\alpha_0)/(d+\alpha)\in(0,1)$, hence $t\in(0,1)$ (Lean Theorem~10) with $1-t=\frac{d(\alpha_0-\alpha)}{\alpha_0(d+\alpha)}>0$. Computing the channel action directly (Lean Theorem~11):
+\begin{align*}
+t\rho(d,\alpha_0) + (1-t)\frac{I}{d^2}
+&= \left[\frac{\alpha}{\alpha_0\,d(d+\alpha)} + \frac{\alpha_0-\alpha}{\alpha_0\,d(d+\alpha)}\right] I
+  + \frac{\alpha}{d(d+\alpha)}\SWAP\\
+&= \frac{I + \alpha\,\SWAP}{d(d+\alpha)} = \rho(d,\alpha).
+\end{align*}
+Because $\Lambda_t$ can be realized by flipping a public coin with bias $t$ and either keeping the state or replacing both subsystems by the maximally mixed state $I/d$ via local Haar-random unitaries, $\Lambda_t$ is a trace-preserving LOCC (and hence separable) channel. Any LOCC protocol on $\rho(d,\alpha)^{\otimes n}$ composes with $\Lambda_t^{\otimes n}$ to give an LOCC protocol on $\rho(d,\alpha_0)^{\otimes n}$, so $E_D(\rho(d,\alpha_0))=0$ implies $E_D(\rho(d,\alpha))=0$; similarly, if $\rho(d,\alpha_0)$ satisfies~\eqref{eq:coherence}, any separable operation $\Lambda$ on $\rho(d,\alpha)^{\otimes n}$ composes with $\Lambda_t^{\otimes n}$ to give a separable operation $\Lambda\circ\Lambda_t^{\otimes n}$ on $\rho(d,\alpha_0)^{\otimes n}$, preserving parts~(a)--(b) and~\eqref{eq:sharp-half}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_fidelity_and_impossibility_duals.png}
+\caption{\textbf{Sharp Bell-state fidelity ceiling and exact rational impossibility profile at $d=7$.} (a)~Faisal's single-step coherence bound $\frac{1}{2}(s+\sqrt{s(1-s)})$ reaches $(1+\sqrt{2})/4\approx 0.6036$ at an NPT two-qubit state; our Horodecki--PPT bootstrap (Theorem~\ref{thm:fidelity}) eliminates the entire shaded yellow region and lowers the ceiling to the exact separable optimum $1/2$. (b)~Exact piecewise-McCormick SDP-dual lower bounds on $w_7=7a_La_M+a_L-a_M$ across all $13$ contiguous subintervals partitioning $a_L\in[1,7]$ (\texttt{cert09}); every interval strictly exceeds $7$, with global minimum $w_7\ge 7.009875>7$.}
+\label{fig:fidelity-duals}
+\end{figure}
+
+\section{Proof of Theorem~\ref{thm:threshold}: Walled Brauer Collapse and Exact Threshold \texorpdfstring{$d_{\min}=8$}{dmin=8}}
+
+\subsection{Haar-Twirling Reduction and Pure-Integer Artin--Wedderburn Blocks}
+For any covariant CP pair $(L,M)$ of Type~I~\eqref{eq:type1} or Type~II~\eqref{eq:type2}, the Choi matrices are $J_L = a_L I_{02} \mp \SWAP_{02}$ and $J_M = a_M I_{13} \pm \ket{u}\bra{u}_{13}$, where the four tensor factors of $(\mathbb{C}^d)^{\otimes 4}$ are indexed $(0,1,2,3)=(\text{Alice in},\text{Bob in},\text{Alice out},\text{Bob out})$. Both $J = J_L\otimes J_M$ and the vector $\ket{u}\otimes I$ are invariant under the diagonal unitary action $W(U) := \bar{U}\otimes U\otimes\bar{U}\otimes\bar{U}$ for all $U\in\U(d)$: indeed $W(U)(\ket{u}_{01}\otimes I_{23}) = (\bar{U}\otimes U)\ket{u}_{01}\otimes (\bar{U}\otimes\bar{U}) = \ket{u}_{01}\otimes(\bar{U}\otimes\bar{U})$ since $(\bar{U}\otimes U)\ket{u}=\ket{u}$. Moreover, for any Hermitian $Q$ obeying~\eqref{eq:faisal-cert}, the Haar twirl
+\[
+\overline{Q} := \int_{\U(d)} W(U)\,Q\,W(U)^{\dagger}\,dU
+\]
+preserves Hermiticity, $J\pm\overline{Q}\succeq 0$, Condition~(2d) $(J-\overline{Q})(\ket{u}\otimes I)=0$, and input partial-transpose positivity $\overline{Q}^{\Gamma_{\mathrm{in}}}\succeq 0$, because $(W(U)QW(U)^{\dagger})^{\Gamma_{\mathrm{in}}} = (U\otimes\bar{U}\otimes\bar{U}\otimes\bar{U})Q^{\Gamma_{\mathrm{in}}}(U\otimes\bar{U}\otimes\bar{U}\otimes\bar{U})^{\dagger} \succeq 0$.
+
+By Schur--Weyl duality for mixed tensors~\cite{koike1989,brundan2012}, the commutant of $\{W(U):U\in\U(d)\}$ on $(\mathbb{C}^d)^{\otimes 4}$ is spanned by the $24$ walled Brauer operators $B_\pi := U_\pi^{\Gamma_1}$ ($\pi\in S_4$), where $(U_\pi)_{r,c}=\prod_{t=0}^3\delta_{r_t,c_{\pi(t)}}$ and $\Gamma_1$ is the partial transpose on system~$1$. The basis $\{B_\pi\}$ is closed under multiplication ($B_i B_j = d^{\mathrm{loops}(i,j)} B_{i\circ j}$), adjoint ($B_i^{\dagger}=B_{\mathrm{adj}(i)}$, splitting the $24$ elements into $10$ self-adjoint elements and $7$ conjugate pairs, i.e., $17$ Hermitian orbits), and input partial transposition up to a fixed unitary swap $\SWAP_{01}$:
+\[
+B_\pi^{\Gamma_{\mathrm{in}}} = (U_\pi^{\Gamma_1})^{\Gamma_{01}} = U_\pi^{\Gamma_0} = \SWAP_{01}\,B_{\sigma\pi\sigma}\,\SWAP_{01}, \qquad \sigma = (0\leftrightarrow 1).
+\]
+Hence $Q^{\Gamma_{\mathrm{in}}}\succeq 0$ is unitarily equivalent to $\sum_\pi m_{\sigma\pi\sigma} B_\pi \succeq 0$, staying completely inside $\Balg(d)$!
+
+To eliminate all square roots from the block diagonalization, we represent each irreducible module $V_\lambda$ of $\Balg(d)$ in a pure-integer basis $\{v_a\}$ with exact integer Gram matrix $(G_\lambda)_{ab}=\langle v_a,v_b\rangle$, and store the Gram-twisted matrix $M_\lambda(X) := G_\lambda\rho_\lambda(X)$. Because $G_\lambda\succ 0$, a Hermitian element $X\in\Balg(d)$ acts as a PSD operator on $V_\lambda$ if and only if the symmetric rational matrix $M_\lambda(X)$ is PSD, and the homomorphism law reads $M_\lambda(B_i) G_\lambda^{-1} M_\lambda(B_j) = d^{\mathrm{loops}(i,j)} M_\lambda(B_{i\circ j})$. Explicitly:
+\begin{itemize}
+\item \textbf{Three $S_3$-quotient irreps} (annihilated by all $18$ diagrams with $\pi(1)\ne 1$, acting via $S_3$ on $\{0,2,3\}$): \texttt{triv1} ($1\times 1$, $G=1$), \texttt{sign1} ($1\times 1$, $G=1$; absent in $(\mathbb{C}^3)^{\otimes 4}$ since $\Lambda^3\mathbb{C}^3\otimes\mathbb{C}^3$ has no traceless $(1,1,1;1)$ component), and \texttt{std2} ($2\times 2$ with $E=\bigl(\begin{smallmatrix}1&0\\-1&1\\0&-1\end{smallmatrix}\bigr)^{\mathsf{T}}$ giving $G_2=E E^{\mathsf{T}}=\bigl(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\bigr)\succ 0$, Lean Theorem~15).
+\item \textbf{Two $3\times 3$ ideal irreps} (\texttt{sym3} with $\varepsilon=+1$ and \texttt{asym3} with $\varepsilon=-1$): spanned by the three cyclic rank-$1$ cup-cap basis elements $e_a^{(\varepsilon)} = D_{(a,x,y)} + \varepsilon D_{(a,y,x)}$ for $(a,x,y)\in\{(0,2,3),(2,3,0),(3,0,2)\}$, where $D_{(a,x,y)}$ pairs top wall $(1,a)$ and bottom wall $(1,0)$ while wiring $x\to 2$, $y\to 3$. Their exact integer Gram matrices are $G_+(d)=(d-1)I_3+J_3$ (minors $d,d^2-1,(d-1)^2(d+2)>0$ for $d\ge 2$; Lean Theorem~16) and $G_-(d)=(d+1)I_3-J_3$ (minors $d,d^2-1,(d+1)^2(d-2)>0$ for $d\ge 3$; Lean Theorem~17).
+\end{itemize}
+All $24^3=13824$ associativity triples and all $24^2\times 5 = 2880$ exact Gram-twisted homomorphism pairs are verified in zero-float arithmetic in \texttt{cert01} and \texttt{cert02}. Because the $a=0$ basis vectors $e_0^{(\pm)}$ project directly onto $\ket{u}_{01}\otimes I_{23}$, Condition~(2d) $(J-Q)(\ket{u}\otimes I)=0$ is equivalent to the vanishing of column~$0$ (and by symmetry row~$0$) of $M_{\mathrm{sym3}}(J-Q)$ and $M_{\mathrm{asym3}}(J-Q)$, compressing $J-Q$ on the two $3\times 3$ blocks to their lower-right $2\times 2$ principal submatrices.
+
+\subsection{Boundary Eliminations and Exact Rational McCormick Dual Certificates}
+For Type~II~\eqref{eq:type2}, $J_L=a_L I+\SWAP\succeq 0\iff a_L\ge 1$ and $J_M=a_M I-\ket{u}\bra{u}\succeq 0\iff a_M\ge d$, so
+\[
+w_d^{\mathrm{II}} - d = (a_L-1)(d a_M - 1) + (d+1)a_M - d - 1 \ge d^2 - 1 > 0
+\]
+for all $d\ge 2$ (Lean Theorem~13, \texttt{cert16}), ruling out NPT for Type~II in every dimension. For Type~I~\eqref{eq:type1}, if $a_L\ge d$ and $a_M\ge 0$, then $w_d^{\mathrm{I}} - d = (d a_L - 1)a_M + (a_L - d) \ge 0$ (Lean Theorem~12, \texttt{cert16}). Thus any NPT Type~I certificate must have $a_L\in[1,d]$ and $a_M\ge 0$.
+
+Fix $d\in\{3,4,5,6,7\}$ and a rational subinterval $[L,U]\subseteq[1,d]$. Introduce the linearized variables $x:=a_L a_M$, $y:=a_M$, $z:=a_L$, together with the $17$ Hermitian orbit coordinates $q_1,\dots,q_{17}$ of $Q\in\Balg(d)$. Since $z\in[L,U]$ and $y\ge 0$, the exact McCormick inequalities $Ly\le x\le Uy$ hold (Lean Theorem~14), and $J=x B_{(0,1,2,3)} - y B_{(2,1,0,3)} + z B_{(0,3,2,1)} - B_{(2,3,0,1)}$ is affine in $(x,y,z)$. The resulting relaxation minimizing $w_d = dx - y + z$ subject to $z\ge L$, $z\le U$, $x-Ly\ge 0$, $Uy-x\ge 0$, $y\ge 0$, and the $4$ (for $d=3$) or $5$ (for $d\ge 4$) Artin--Wedderburn PSD/zero-column constraints is a linear SDP of dimension $20$ primal variables ($3+17$).
+
+Its Lagrangian dual has $5$ nonnegative scalars $(s_0,\dots,s_4)\in\mathbb{R}_{>0}^5$, symmetric PSD dual matrices $P_k,N_k,R_k\succ 0$ on each irrep $k$ (with $N_k$ of size $2\times 2$ on \texttt{sym3}/\texttt{asym3}), and unrestricted multipliers $U_k\in\mathbb{R}^3$ for the zero-column constraints (totaling $53$ dual variables at $d=3$ and $56$ at $d\ge 4$), subject to $20$ exact linear stationarity equations ensuring that for every feasible primal $(x,y,z,q)$,
+\[
+w_d = dx - y + z \ge L s_0 - U s_1 + \sum_{k}\Bigl\langle P_k + \widetilde{N}_k + \widetilde{U}_k,\ M_k\bigl(B_{(2,3,0,1)}\bigr)\Bigr\rangle =: \mathrm{DualObj}(d;L,U),
+\]
+where $\widetilde{N}_k$ denotes $N_k$ embedded into the lower-right $2\times 2$ submatrix on \texttt{sym3}/\texttt{asym3} (and $N_k$ itself on the $S_3$-quotient blocks) and $\widetilde{U}_k$ places $U_k$ into column~$0$ on \texttt{sym3}/\texttt{asym3} (and $0$ otherwise).
+For each of the $23$ intervals covering $[1,d]$ across $d=3,4,5,6,7$, we compute exact rational dual vectors $v\in\mathbb{Q}^{53}$ (or $\mathbb{Q}^{56}$) stored in \texttt{verification/witness\_data.json}. Our zero-float verifier (\texttt{cert05}--\texttt{cert09}) checks in pure \texttt{Fraction} arithmetic: (i) contiguous coverage of $[1,d]$ with no gaps; (ii) exact zero residual on all $20$ stationarity equations; (iii) strict positivity $s_0,\dots,s_4>0$ and strictly positive Sylvester leading principal minors for every dual matrix block $P_k,N_k,R_k$; and (iv) exact rational $\mathrm{DualObj}(d;L,U) > d$. Table~\ref{tab:duals} summarizes the certified global lower bounds. Since $\min_{[L,U]}\mathrm{DualObj}(d;L,U)>d$ for all $d\in\{3,4,5,6,7\}$, no covariant NPT certificate exists for $d\le 7$, establishing $d_{\min}=8$. \qed
+
+\begin{table}[t]
+\centering
+\caption{Exact zero-float continuum impossibility certificates for $d=3,\dots,7$ (\texttt{cert05}--\texttt{cert09}). Every interval satisfies all $20$ stationarity equations with exact zero residual and strictly positive rational Sylvester minors on every dual PSD block.}
+\label{tab:duals}
+\footnotesize
+\begin{tabular}{@{}cccccr@{}}
+\toprule
+$d$ & Irreps & Intervals & Vars & Exact min $\mathrm{DualObj}$ lower bound & Margin $>d$ \\
+\midrule
+$3$ & $4$ & $1$ & $53$ & $94939549003/22500000000 \approx 4.219536$ & $+1.219536$ \\
+$4$ & $5$ & $2$ & $56$ & $2640808321/500000000 \approx 5.281617$ & $+1.281617$ \\
+$5$ & $5$ & $3$ & $56$ & $2723048305849/500000000000 \approx 5.446097$ & $+0.446097$ \\
+$6$ & $5$ & $4$ & $56$ & $2257453381873/360000000000 \approx 6.270704$ & $+0.270704$ \\
+$7$ & $5$ & $13$ & $56$ & $34348389075493/4900000000000 \approx 7.009875$ & $+0.009875$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof of Theorem~\ref{thm:universal}: Sharpened \texorpdfstring{$d=8$}{d=8} Witness and Universal \texorpdfstring{$d\ge 9$}{d>=9} Family}
+
+\subsection{Zero-Float Verification of Faisal's \texorpdfstring{$Q$}{Q} and the Sharpened Witness \texorpdfstring{$Q_8^*$}{Q8*}}
+For Faisal's matrix $Q=\frac{1}{40}\sum_\pi m_\pi B_\pi$ of~\cite[Appendix~A]{faisal2026} with $L(X)=5\Tr(X)I-3X^{\mathsf{T}}$ and $M(X)=18\Tr(X)I+37X$ ($a_L=5/3$, $a_M=18/37$, scale $3\cdot 37=111$), evaluating the five Artin--Wedderburn blocks in pure \texttt{Fraction} arithmetic (\texttt{cert03}) yields exact Hermiticity, exact zero column~$0$ on \texttt{sym3} and \texttt{asym3} of $J-Q$ (matching column~$0$ of $J$, $(740,-268,628)^{\mathsf{T}}$ and $(962,638,-2512)^{\mathsf{T}}$, entry-for-entry), and strictly positive rational Sylvester minors on every active block of $J+Q$, $(J-Q)_{\mathrm{active}}$, and $Q^{\Gamma_{\mathrm{in}}}$.
+
+Setting $m_0=\dots=m_5=0$ automatically annihilates the three $S_3$-quotient blocks of $Q^{\Gamma_{\mathrm{in}}}$ (since $\sigma\pi\sigma$ maps $\{\pi:\pi(1)=1\}$ bijectively onto $\{\pi:\pi(0)=0\}=\{0,\dots,5\}$), reducing the search space while keeping $Q^{\Gamma_{\mathrm{in}}}\succeq 0$ trivially on \texttt{triv1}, \texttt{sign1}, and \texttt{std2}. Solving the $5$-block SDP at $d=8$ near $(a_L,a_M)=(8/5,101/200)$, rounding the free coordinates to denominator $64$ at integer map scale $5\cdot 200=1000$, and solving the six Condition~(2d) equations exactly yields the $18$-nonzero-entry integer vector~\eqref{eq:q8-star}. Direct rational evaluation (\texttt{cert04}) confirms exact Condition~(2d) and strict positivity of all $24$ nontrivial leading Sylvester minors ($10$ for $J+Q$, $8$ for $(J-Q)_{\mathrm{active}}$, $6$ for $Q^{\Gamma_{\mathrm{in}}}$ on \texttt{sym3}/\texttt{asym3}). Since $w_8=8(8/5)(101/200)+8/5-101/200=7559/1000<8$, we obtain $\rho_8^*=(7559I-1000\SWAP)/475776$ (Lean Theorems~5--6) with NPT excess $|8\alpha_8^*|-1=441/7559$, exceeding Faisal's $1/23$ by the exact ratio $10143/7559>1.3418$ (Lean Theorem~7). As an independent cross-check, \texttt{test\_17} and \texttt{test\_18} also verify $Q_8^*$ directly on Faisal's five original $4096\times 4096$ diagonal-$\U(8)$ blocks of sizes $1,3,6,22,42$ from Table~I of~\cite{faisal2026}.
+
+\subsection{Symbolic Positivity of the Universal Family \texorpdfstring{$Q(d)$}{Q(d)} for All \texorpdfstring{$d\ge 9$}{d>=9}}
+To cover all dimensions $d\ge 9$ simultaneously, write $s:=\sqrt{d}\ge 3$ (so $d=s^2$) and observe that the unweighted $6\times 6$ Condition~(2d) linear system for the six dependent Hermitian coordinates $(u_0,\dots,u_5)=(m_6,m_7,m_8=m_{12},m_9=m_{18},m_{10}=m_{13},m_{11}=m_{19})$ decouples into three explicit $2\times 2$ blocks:
+\begin{align*}
+d(u_2+u_3) &= R_{+,1},\qquad d(-u_2+u_3) = R_{-,1},\\
+d(u_4+u_5) &= R_{+,2},\qquad d(u_4-u_5) = R_{-,2},\\
+d(u_0+u_1) &= R_{+,0} - \frac{R_{+,1}+R_{+,2}}{d},\qquad d(u_0-u_1) = R_{-,0} + \frac{R_{-,1}+R_{-,2}}{d},
+\end{align*}
+where $R_{\pm,i}$ are the unweighted column-$0$ entries of $J-Q_{\mathrm{free}}$ on \texttt{sym3} ($+$) and \texttt{asym3} ($-$). Substituting $a_L=8/5$, $a_M=8/(5s)$, and the six free rational functions~\eqref{eq:univ-free} yields the exact closed-form coordinates~\eqref{eq:univ-dep} in $\mathbb{Q}[s^{-1}]$ with maximum denominator $s^7$.
+
+Multiplying $J$ and $Q(d)$ by $s^7>0$, every entry of every Artin--Wedderburn block is a pure univariate polynomial in $\mathbb{Q}[s]$. Our pure-\texttt{Fraction} symbolic polynomial verifier (\texttt{cert10}--\texttt{cert12}) computes all $24$ nontrivial leading Sylvester minors $\Delta_k(s)\in\mathbb{Q}[s]$ ($10$ on $J+Q$, $8$ on $(J-Q)_{\mathrm{active}}$, $6$ on $Q^{\Gamma_{\mathrm{in}}}$) and performs the exact shift $s = t + 3$. Remarkably, \emph{every single coefficient of every single one of the $24$ shifted polynomials $\Delta_k(t+3)\in\mathbb{Q}[t]$ is strictly positive} (all constant terms at $t=0$, i.e. $d=9$, are strictly positive, and all higher-degree coefficients in $t$ are strictly positive). Because $t=\sqrt{d}-3\ge 0$ for every real $d\ge 9$, this constitutes a finite, exact, zero-float algebraic proof that $J+Q(d)\succ 0$, $(J-Q(d))_{\mathrm{active}}\succ 0$, and $Q(d)^{\Gamma_{\mathrm{in}}}\succeq 0$ for \emph{all} integers $d\ge 9$ simultaneously. Finally, the exact polynomial identity~\eqref{eq:univ-margin} (Lean Theorems~18--19) proves $w_d < d$ and $w_d < 3\sqrt{d}$ for all $d\ge 9$, certifying the entire continuous NPT interval~\eqref{eq:univ-interval} by Theorem~\ref{thm:fidelity}(c). Concrete zero-float evaluations at $d=9,16,25,36,100,10000$ are recorded in Table~\ref{tab:universal} and \texttt{cert13}. \qed
+
+\begin{table}[t]
+\centering
+\caption{Zero-float exact rational evaluations of our universal family $Q(d)$ at square dimensions $d=s^2$ (\texttt{cert13}), alongside Faisal's $d=8$ state and our sharpened $Q_8^*$.}
+\label{tab:universal}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rllccc@{}}
+\toprule
+$d$ & Certificate & Exact $w_d$ & Endpoint $\alpha_0$ & $d|\alpha_0|$ & $\sqrt{d}\,|\alpha_0|$ \\
+\midrule
+$8$ & Faisal~\cite{faisal2026} & $23/3\approx 7.67$ & $-3/23\approx -0.1304$ & $24/23\approx 1.0435$ & $0.3689$ \\
+$8$ & $Q_8^*$ (Thm.~\ref{thm:universal}b) & $7559/1000=7.559$ & $-1000/7559\approx -0.1323$ & $8000/7559\approx 1.0583$ & $0.3742$ \\
+$9$ & $Q(9)$ (Thm.~\ref{thm:universal}c) & $656/75\approx 8.75$ & $-75/656\approx -0.1143$ & $675/656\approx 1.0290$ & $0.3430$ \\
+$16$ & $Q(16)$ (Thm.~\ref{thm:universal}c) & $286/25=11.44$ & $-25/286\approx -0.0874$ & $200/143\approx 1.3986$ & $0.3497$ \\
+$25$ & $Q(25)$ (Thm.~\ref{thm:universal}c) & $352/25=14.08$ & $-25/352\approx -0.0710$ & $625/352\approx 1.7756$ & $0.3551$ \\
+$36$ & $Q(36)$ (Thm.~\ref{thm:universal}c) & $1252/75\approx 16.69$ & $-75/1252\approx -0.0599$ & $675/313\approx 2.1565$ & $0.3594$ \\
+$100$ & $Q(100)$ (Thm.~\ref{thm:universal}c) & $676/25=27.04$ & $-25/676\approx -0.0370$ & $625/169\approx 3.6982$ & $0.3698$ \\
+$10000$ & $Q(10000)$ (Thm.~\ref{thm:universal}c) & $32198/125=257.58$ & $-125/32198\approx -0.0039$ & $625000/16099\approx 38.822$ & $0.3882$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification and Reproducibility}
+All artifacts are publicly released under MIT (code, Lean proofs, certificates) and CC-BY-4.0 (manuscript, figures) at \url{https://github.com/lluiseriksson/npt-bound-entanglement-sharp-fidelity-and-threshold}:
+\begin{enumerate}
+\item \textbf{Constructive Lean~4.36.0} (\path{lean/NPTBoundEntanglement.lean}): $20$ theorems compiled with \texttt{-DwarningAsError=true}, zero \texttt{sorry}, zero \texttt{Classical.choice}, zero custom axioms, and zero external dependencies, mechanizing the Artin--Wedderburn dimension sum, Faisal's and our $d=8$ Werner traces/eigenvalues/negativity boost, the sharp Bell-fidelity $1/2$ proof from the PPT minor, local-depolarizing convexity and identity, boundary and Type~II eliminations, McCormick envelope soundness, strict positive definiteness of all three pure-integer Gram matrices, and the universal $d\ge 9$ polynomial NPT margin and $\Theta(1/\sqrt{d})$ expansion rate.
+\item \textbf{AST-Audited Zero-Float Verifier} (\path{verification/verify_npt_bound_entanglement.py}): Uses strictly \texttt{int} and \texttt{fractions.Fraction} (audited via Python's \texttt{ast} module for zero floats and zero numerical libraries) to verify and emit $16$ SHA-256 certificates (\path{certificates/manifest.json}), including all $23$ rational continuum impossibility duals (\texttt{cert05}--\texttt{cert09}) and all $24$ shifted symbolic Sylvester polynomials (\texttt{cert10}--\texttt{cert12}).
+\item \textbf{Adversarial Test Suite} (\path{tests/test_adversarial.py}): $56$ passing tests covering AST zero-float compliance, SHA-256 manifest integrity, direct $81\times 81$ ($d=3$) Hilbert-space verification of the walled Brauer algebra, direct $4096\times 4096$ Faisal Table~I block verification of $Q_8^*$, adversarial dual/primal corruption rejection, non-square dimensions ($d=10,11,13,17,50,1000$), and the tightness witness for Faisal's single-step fidelity bound.
+\end{enumerate}
+
+\section{Conclusion}
+We have sharpened Faisal's landmark proof of NPT bound entanglement~\cite{faisal2026} along three orthogonal axes: lowering the separable-operation Bell-state fidelity ceiling to the exact optimal value $1/2$ while proving PPT/separability of all two-qubit outputs and lifting isolated points to continuous Werner intervals; proving via walled Brauer Artin--Wedderburn collapse and $23$ exact rational McCormick SDP-dual certificates that $d_{\min}=8$ is the exact sharp dimensional threshold of covariant CP-map certificates; and exhibiting both a $+34.18\%$ sharpened $d=8$ integer witness and a single closed-form algebraic family certifying $\Theta(1/\sqrt{d})$-wide bands of NPT bound entangled Werner states for every dimension $d\ge 9$. An intriguing open question is whether non-covariant or multi-copy reverse-block certificates can push below $d_{\min}=8$ toward the long-standing DiVincenzo--D\"ur conjecture in $d=3$ and $d=4$~\cite{divincenzo,dur}.
+
+\begin{thebibliography}{99}
+\bibitem{faisal2026}
+I.~Faisal, \emph{Bound Entanglement with Negative Partial Transpose Exists}, arXiv:2611.34921v1 (Nov.\ 24, 2026).
+
+\bibitem{horodecki98}
+M.~Horodecki, P.~Horodecki, and R.~Horodecki, \emph{Mixed-State Entanglement and Distillation: Is there a ``Bound'' Entanglement in Nature?}, Phys.\ Rev.\ Lett.\ \textbf{80}, 5239--5242 (1998).
+
+\bibitem{horodecki97}
+M.~Horodecki, P.~Horodecki, and R.~Horodecki, \emph{Inseparable Two Spin-$\frac{1}{2}$ Density Matrices Can Be Distilled to a Singlet Form}, Phys.\ Rev.\ Lett.\ \textbf{78}, 574--577 (1997).
+
+\bibitem{horodecki96}
+M.~Horodecki, P.~Horodecki, and R.~Horodecki, \emph{Separability of mixed states: necessary and sufficient conditions}, Phys.\ Lett.\ A \textbf{223}, 1--8 (1996).
+
+\bibitem{peres}
+A.~Peres, \emph{Separability Criterion for Density Matrices}, Phys.\ Rev.\ Lett.\ \textbf{77}, 1413--1415 (1996).
+
+\bibitem{werner}
+R.~F.~Werner, \emph{Quantum states with Einstein--Podolsky--Rosen correlations admitting a hidden-variable model}, Phys.\ Rev.\ A \textbf{40}, 4277--4281 (1989).
+
+\bibitem{divincenzo}
+D.~P.~DiVincenzo, P.~W.~Shor, J.~A.~Smolin, B.~M.~Terhal, and A.~V.~Thapliyal, \emph{Evidence for bound entangled states with negative partial transpose}, Phys.\ Rev.\ A \textbf{61}, 062312 (2000).
+
+\bibitem{dur}
+W.~D\"ur, J.~I.~Cirac, M.~Lewenstein, and D.~Bru\ss, \emph{Distillability and partial transposition in bipartite systems}, Phys.\ Rev.\ A \textbf{61}, 062313 (2000).
+
+\bibitem{fiveopen}
+P.~Horodecki, \L.~Rudnicki, and K.~\.Zyczkowski, \emph{Five Open Problems in Quantum Information Theory}, PRX Quantum \textbf{3}, 010101 (2022).
+
+\bibitem{locc}
+E.~M.~Rains, \emph{Entanglement purification via separable superoperators}, arXiv:quant-ph/9707002 (1997).
+
+\bibitem{koike1989}
+K.~Koike, \emph{On the decomposition of tensor products of the representations of the classical groups: By means of the universal characters}, Adv.\ Math.\ \textbf{74}, 57--86 (1989).
+
+\bibitem{brundan2012}
+J.~Brundan and C.~Stroppel, \emph{Gradings on walled Brauer algebras and Khovanov's arc algebra}, Adv.\ Math.\ \textbf{231}, 709--773 (2012).
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,202 @@
+{
+  "aL": "8/5",
+  "aM": "101/200",
+  "abs_d_alpha": "8000/7559",
+  "all_blocks_strictly_pd": true,
+  "alpha": "-1000/7559",
+  "blocks": {
+    "asym3": {
+      "J_minus_Q_active": {
+        "psd": true,
+        "size": 2,
+        "strictly_pd": true,
+        "sylvester_minors": [
+          "253251/32000",
+          "1272772521/1000000"
+        ],
+        "zero_block": false
+      },
+      "J_plus_Q": {
+        "psd": true,
+        "size": 3,
+        "strictly_pd": true,
+        "sylvester_minors": [
+          "8559/500",
+          "344057139/16000000",
+          "4905752072319/4000000000"
+        ],
+        "zero_block": false
+      },
+      "Q_pt_in": {
+        "psd": true,
+        "size": 3,
+        "strictly_pd": true,
+        "sylvester_minors": [
+          "8559/1000",
+          "1248809643/32000000",
+          "29844132237/8000000000"
+        ],
+        "zero_block": false
+      }
+    },
+    "sign1": {
+      "J_minus_Q_active": {
+        "psd": true,
+        "size": 1,
+        "strictly_pd": true,
+        "sylvester_minors": [
+          "467/200"
+        ],
+        "zero_block": false
+      },
+      "J_plus_Q": {
+        "psd": true,
+        "size": 1,
+        "strictly_pd": true,
+        "sylvester_minors": [
+          "291/1000"
+        ],
+        "zero_block": false
+      },
+      "Q_pt_in": {
+        "psd": true,
+        "size": 1,
+        "strictly_pd": false,
+        "sylvester_minors": [
+          "0"
+        ],
+        "zero_block": true
+      }
+    },
+    "std2": {
+      "J_minus_Q_active": {
+        "psd": true,
+        "size": 2,
+        "strictly_pd": true,
+        "sylvester_minors": [
+          "2237/1000",
+          "267/250000"
+        ],
+        "zero_block": false
+      },
+      "J_plus_Q": {
+        "psd": true,
+        "size": 2,
+        "strictly_pd": true,
+        "sylvester_minors": [
+          "603/200",
+          "837117/500000"
+        ],
+        "zero_block": false
+      },
+      "Q_pt_in": {
+        "psd": true,
+        "size": 2,
+        "strictly_pd": false,
+        "sylvester_minors": [
+          "0",
+          "0"
+        ],
+        "zero_block": true
+      }
+    },
+    "sym3": {
+      "J_minus_Q_active": {
+        "psd": true,
+        "size": 2,
+        "strictly_pd": true,
+        "sylvester_minors": [
+          "36911/4000",
+          "8976751/640000"
+        ],
+        "zero_block": false
+      },
+      "J_plus_Q": {
+        "psd": true,
+        "size": 3,
+        "strictly_pd": true,
+        "sylvester_minors": [
+          "6559/500",
+          "46645207/2000000",
+          "1407824666213/1600000000"
+        ],
+        "zero_block": false
+      },
+      "Q_pt_in": {
+        "psd": true,
+        "size": 3,
+        "strictly_pd": true,
+        "sylvester_minors": [
+          "6559/1000",
+          "1006803/400000",
+          "85497209/160000000"
+        ],
+        "zero_block": false
+      }
+    },
+    "triv1": {
+      "J_minus_Q_active": {
+        "psd": true,
+        "size": 1,
+        "strictly_pd": true,
+        "sylvester_minors": [
+          "1/200"
+        ],
+        "zero_block": false
+      },
+      "J_plus_Q": {
+        "psd": true,
+        "size": 1,
+        "strictly_pd": true,
+        "sylvester_minors": [
+          "601/1000"
+        ],
+        "zero_block": false
+      },
+      "Q_pt_in": {
+        "psd": true,
+        "size": 1,
+        "strictly_pd": false,
+        "sylvester_minors": [
+          "0"
+        ],
+        "zero_block": true
+      }
+    }
+  },
+  "boost_ratio_vs_faisal": "10143/7559",
+  "certificate": "cert04_sharpened_d8_certificate",
+  "d": 8,
+  "npt_excess": "441/7559",
+  "q8_star_denom": 64,
+  "q8_star_ints": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5669,
+    731,
+    -4288,
+    1816,
+    -7664,
+    10648,
+    -4288,
+    -7664,
+    13504,
+    -11584,
+    8896,
+    -11520,
+    1816,
+    10648,
+    -11584,
+    28736,
+    -11520,
+    -2944
+  ],
+  "rho_pt_min_eig": "-7/7552",
+  "rho_trace": 475776,
+  "verified": true,
+  "w_8": "7559/1000"
+}
